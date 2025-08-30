@@ -77,11 +77,9 @@ router.get('/designs', function (req, res) {
     console.log("GET /designs");
 
     var tokenSession = new token(req.session);
-    
-    // 'CustomerProjects'
-    var projectId = 'a.cGVyc29uYWw6dWUyOWM4YjZiIzIwMTcxMDI5MTAxMjA1OTMx';
-    // 'PublicWebsite'
-    var folderId = 'urn:adsk.wipprod:fs.folder:co.z4k5EwwkTQSXbnk93wWC-Q';
+
+    var projectId = config.projectId;
+    var folderId = config.folderId;
 
     var folders = new forgeSDK.FoldersApi();
     folders.getFolderContents(projectId, folderId, {}, tokenSession.getInternalOAuth(), tokenSession.getInternalCredentials())

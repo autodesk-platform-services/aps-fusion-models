@@ -29,6 +29,9 @@ module.exports = {
         client_secret: process.env.APS_CLIENT_SECRET || '<replace with your consumer secret>'
     },
 
+    folderId: process.env.APS_FOLDER_ID,
+    projectId: process.env.APS_PROJECT_ID,
+
     // Required scopes for your application on server-side
     scopeInternal: [
         'viewables:read', 'data:read', 'data:write', 'data:create', 'data:search',

@@ -22,9 +22,24 @@ var app = require('./server/server');
 
 // start server
 var server = app.listen(app.get('port'), function () {
-  if (process.env.APS_CLIENT_ID == null || process.env.APS_CLIENT_SECRET == null)
-    console.log('*****************\nWARNING: Client ID & Client Secret not defined as environment variables.\n*****************');
+  checkEnvVariables();
 
   console.log('Starting at ' + (new Date()).toString());
   console.log('Server listening on port ' + server.address().port);
 });
+
+function checkEnvVariables() {
+  const requiredEnvVars = [
+    'APS_CLIENT_ID',
+    'APS_CLIENT_SECRET',
+    'ATLAS_URL',
+    'APS_FOLDER_ID',
+    'APS_PROJECT_ID'
+  ];
+
+  const missingEnvVars = requiredEnvVars.filter(varName => !process.env[varName]);
+
+  if (missingEnvVars.length > 0) {
+    console.log('*****************\nWARNING: The following environment variables are not defined:\n' + missingEnvVars.join('\n') + '\n*****************');
+  }
+}

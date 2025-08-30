@@ -44,8 +44,11 @@ To run it, install the required packages, set the enviroment variables with your
 Mac OSX/Linux (Terminal)
 
     npm install
-    export APS_CLIENT_ID=<<YOUR CLIENT ID FROM FORGE DEVELOPER PORTAL>>
-    export APS_CLIENT_SECRET=<<YOUR FORGE CLIENT SECRET>>
+    export APS_CLIENT_ID=<<YOUR CLIENT ID FROM APS DEVELOPER PORTAL>>
+    export APS_CLIENT_SECRET=<<YOUR APS CLIENT SECRET>>
+    export APS_PROJECT_ID=<<YOUR PROJECT ID>>
+    export APS_FOLDER_ID=<<YOUR FOLDER ID>>
+    export ATLAS_URL=<<CONNECTION STRING TO YOUR MONGO DB>>
     npm run dev
 
 Windows (use <b>Node.js command line</b> from Start menu)
@@ -53,6 +56,9 @@ Windows (use <b>Node.js command line</b> from Start menu)
     npm install
     set APS_CLIENT_ID=<<YOUR CLIENT ID FROM FORGE DEVELOPER PORTAL>>
     set APS_CLIENT_SECRET=<<YOUR FORGE CLIENT SECRET>>
+    set APS_PROJECT_ID=<<YOUR PROJECT ID>>
+    set APS_FOLDER_ID=<<YOUR FOLDER ID>>
+    set ATLAS_URL=<<CONNECTION STRING TO YOUR MONGO DB>>
     npm run dev
 
 Open the browser: [http://localhost:3000](http://localhost:3000).
