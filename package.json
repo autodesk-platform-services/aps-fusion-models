@@ -13,7 +13,7 @@
     "express-session": "^1.16.1",
     "forge-apis": "^0.9.9",
     "formidable": "^1.0.17",
-    "mongodb": "^5.0.1",
+    "mongodb": "^7.10.1",
     "morgan": "^1.9.1",
     "oauth": "^0.9.14",
     "request": "^2.88.0",
@@ -31,7 +31,12 @@
   "author": "Forge Partner Development",
   "license": "MIT",
   "engines": {
-    "node": "17.6.0",
+    "node": ">=20.19.0",
     "npm": "8.5.1"
+  },
+  "overrides": {
+    "request": {
+      "form-data": "^2.5.4"
+    }
   }
 }
