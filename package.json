@@ -16,7 +16,6 @@
     "mongodb": "^7.10.1",
     "morgan": "^1.9.1",
     "oauth": "^0.9.14",
-    "request": "^2.88.0",
     "trim": "^1.0.1"
   },
   "repository": {
@@ -33,12 +32,5 @@
   "engines": {
     "node": ">=20.19.0",
     "npm": "8.5.1"
-  },
-  "overrides": {
-    "request": {
-      "form-data": "^2.5.4",
-      "qs": "6.16.3",
-      "tough-cookie": "4.1.4"
-    }
   }
 }
