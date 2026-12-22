@@ -111,27 +111,23 @@ router.get('/designs', function (req, res) {
  * @param  {request} req 
  * @param  {result} res
  */
-router.get('/thumbnails/:versionId64', function (req, res) {
+router.get('/thumbnails/:versionId64', async function (req, res) {
     console.log("GET /thumbnails/:versionId64");
     var tokenSession = new token(req.session);
 
-    let r = require("request");
-    r.get({
-      method: "GET",
-      uri: `https://developer.api.autodesk.com/modelderivative/v2/designdata/${req.params.versionId64}/thumbnail`,
-      encoding: null,
-      headers: {
-        "Authorization": `Bearer ${tokenSession.getInternalCredentials().access_token}` 
-      }
-    }, (err, httpResponse, body) => {
-      if (err) {
-        res.status(500).end('Could not get image');
-        return;
-      }
+    try {
+      const response = await fetch(`https://developer.api.autodesk.com/modelderivative/v2/designdata/${req.params.versionId64}/thumbnail`, {
+        headers: {
+          "Authorization": `Bearer ${tokenSession.getInternalCredentials().access_token}`
+        }
+      });
+      const body = Buffer.from(await response.arrayBuffer());
       res.set('Cache-control', 'public, max-age=3600')
       res.writeHead(200, {'Content-Type': 'image/png'});
-      res.end(body); 
-    })
+      res.end(body);
+    } catch (err) {
+      res.status(500).end('Could not get image');
+    }
 })
 
 /////////////////////////////////////////////////////////////////
