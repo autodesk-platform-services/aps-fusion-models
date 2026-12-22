@@ -30,7 +30,7 @@ var forgeSDK = require('forge-apis');
 // forge config information, such as client ID and secret
 var config = require('./config');
 
-var cryptiles = require('cryptiles');
+var crypto = require('crypto');
 
 // this end point will logoff the user by destroying the session
 // as of now there is no Forge endpoint to invalidate tokens
@@ -112,7 +112,7 @@ router.get('/user/token', async function (req, res) {
 
 // return the forge authenticate url
 router.get('/user/authenticate', function (req, res) {
-  req.session.csrf = cryptiles.randomString(24);
+  req.session.csrf = crypto.randomBytes(18).toString('base64url');
 
   console.log('using csrf: ' + req.session.csrf);
 
